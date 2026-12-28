@@ -29,6 +29,7 @@ KCMUtils.SimpleKCM {
     property alias cfg_middleClickAction: middleClickAction.currentIndex
     property alias cfg_wheelEnabled: wheelEnabled.currentIndex
     property alias cfg_wheelSkipMinimized: wheelSkipMinimized.checked
+    property alias cfg_wheelWrapAround: wheelWrapAround.checked
     property alias cfg_showOnlyCurrentScreen: showOnlyCurrentScreen.checked
     property alias cfg_showOnlyCurrentDesktop: showOnlyCurrentDesktop.checked
     property alias cfg_showOnlyCurrentActivity: showOnlyCurrentActivity.checked
@@ -221,6 +222,14 @@ KCMUtils.SimpleKCM {
             rightPadding: mirrored ? (wheelEnabled.indicator.width + wheelEnabled.spacing) : 0
             text: i18nc("@option:check mouse wheel task cycling", "Skip minimized tasks")
             enabled: wheelEnabled.currentIndex !== 0 // None
+        }
+
+        QQC2.CheckBox {
+            id: wheelWrapAround
+            leftPadding: mirrored ? 0 : (wheelEnabled.indicator.width + wheelEnabled.spacing)
+            rightPadding: mirrored ? (wheelEnabled.indicator.width + wheelEnabled.spacing) : 0
+            text: i18nc("@option:check mouse wheel task cycling", "Wrap around at the first and last task")
+            enabled: wheelEnabled.currentIndex === 1 || wheelEnabled.currentIndex === 2 // Cycles through tasks / hovered task's windows
         }
 
         Item {

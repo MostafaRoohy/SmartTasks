@@ -10,6 +10,7 @@ import org.kde.taskmanager as TaskManager
 import org.kde.plasma.plasmoid
 import "bridge"
 import plasma.applet.org.kde.plasma.taskmanager as TaskManagerApplet
+import "code/TaskTools.js" as SmartTaskTools
 
 DropArea {
     id: dropArea
@@ -199,7 +200,7 @@ DropArea {
             return;
             }
             while (increment !== 0) {
-                TaskManagerApplet.TaskTools.activateNextPrevTask(anchor, increment < 0, Plasmoid.configuration.wheelSkipMinimized, Plasmoid.configuration.wheelEnabled, tasks);
+                SmartTaskTools.activateNextPrevTask(anchor, increment < 0, Plasmoid.configuration.wheelSkipMinimized, Plasmoid.configuration.wheelEnabled, tasks, Plasmoid.configuration.wheelWrapAround);
                 increment += (increment < 0) ? 1 : -1;
             }
         }

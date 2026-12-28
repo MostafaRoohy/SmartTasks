@@ -23,6 +23,10 @@ Configure via right-click on the widget → **Configure Smart Tasks…** →
 
 Button-width modes are meant for horizontal panels.
 
+Mouse-wheel task cycling has its own **Wrap around at the first and last task**
+checkbox under **Behavior → Scrolling behavior** (enabled by default). Disable
+it to stop at the first/last task instead of wrapping around.
+
 ## Requirements
 
 - KDE Plasma 6 (tested with Plasma 6.6.7 on Kubuntu; uses the Task Manager QML
@@ -98,6 +102,8 @@ Defined in `package/contents/config/main.xml`:
   `Adaptive` (3).
 - `taskMaxWidth` enum: `Tiny` (0), `Narrow` (1), `Medium` (2, default),
   `Wide` (3).
+- `wheelWrapAround` bool: whether mouse-wheel task cycling wraps from the last
+  task to the first and vice versa; default `true`.
 
 All other keys are the stock Task Manager settings.
 
@@ -107,6 +113,7 @@ All other keys are the stock Task Manager settings.
 package/           Installable Plasma applet package (metadata.json, contents/…)
   contents/ui/bridge/  Bundled libsmarttasksbridge.so and its qmldir
 bridge/            Bridge plugin source: smarttasksbridge.cpp, CMakeLists.txt, build.sh
+tests/             Headless Qt/QML tests for mouse-wheel task cycling
 install.sh         Install/upgrade for the current user
 uninstall.sh       Remove for the current user
 LICENSE            GPL-2.0
@@ -152,6 +159,25 @@ sudo apt install build-essential cmake qt6-base-dev qt6-declarative-dev
 `libsmarttasksbridge.so` into `package/contents/ui/bridge/`. After rebuilding,
 run `./install.sh` again (with `--no-restart` and restart manually if you
 prefer).
+
+## Tests
+
+The repository includes headless Qt/QML tests for the mouse-wheel task cycling:
+
+- `tests/tst_tasktools.qml` — exercises `package/contents/ui/code/TaskTools.js`
+  (wrap on/off at both ends, default wrap when the argument is omitted, skip
+  minimized, launchers, single task, and per-task window cycling).
+- `tests/tst_mousehandler_wheel.cpp` — loads the real
+  `package/contents/ui/MouseHandler.qml` in `QQuickView` with a stub
+  `Plasmoid.configuration` and delivers real Qt wheel events, checking forward
+  and backward scrolling, wrap on/off, and toggling the checkbox at runtime.
+
+```bash
+sudo apt install build-essential cmake qt6-base-dev qt6-declarative-dev
+./tests/run-tests.sh
+```
+
+The tests run headless using Qt's `offscreen` platform plugin.
 
 ## Troubleshooting
 

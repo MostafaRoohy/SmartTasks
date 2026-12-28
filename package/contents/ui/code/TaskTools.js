@@ -13,7 +13,7 @@
 // Can't be `let`, or else QML counterpart won't be able to assign to it.
 var taskManagerInstanceCount = 0;
 
-function activateNextPrevTask(anchor, next, wheelSkipMinimized, wheelEnabled, tasks) {
+function activateNextPrevTask(anchor, next, wheelSkipMinimized, wheelEnabled, tasks, wheelWrapAround = true) {
     // FIXME TODO: Unnecessarily convoluted and costly; optimize.
 
     if (wheelEnabled === 2) { // TaskOnly
@@ -80,13 +80,19 @@ function activateNextPrevTask(anchor, next, wheelSkipMinimized, wheelEnabled, ta
     for (let i = 0; i < taskIndexList.length; ++i) {
         if (taskIndexList[i] === activeTaskIndex)
         {
-            if (next && i < (taskIndexList.length - 1)) {
-                target = taskIndexList[i + 1];
-            } else if (!next) {
+            if (next) {
+                if (i < (taskIndexList.length - 1)) {
+                    target = taskIndexList[i + 1];
+                } else if (!wheelWrapAround) {
+                    return;
+                }
+            } else {
                 if (i) {
                     target = taskIndexList[i - 1];
-                } else {
+                } else if (wheelWrapAround) {
                     target = taskIndexList[taskIndexList.length - 1];
+                } else {
+                    return;
                 }
             }
 

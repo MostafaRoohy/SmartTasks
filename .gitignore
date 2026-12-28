@@ -1,5 +1,6 @@
 # Build output
 bridge/build/
+tests/build/
 *.moc
 *.o
 *.so

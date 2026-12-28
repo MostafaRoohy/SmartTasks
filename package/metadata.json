@@ -12,7 +12,7 @@
         "Icon": "preferences-system-windows",
         "Id": "org.kde.plasma.smarttasks",
         "License": "GPL-2.0+",
-        "Version": "0.1.0",
+        "Version": "0.2.0",
         "Name": "Smart Tasks",
         "Name[ar]": "مهام ذكية",
         "Name[de]": "Intelligente Aufgaben",
