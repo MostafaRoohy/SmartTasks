@@ -1,0 +1,13 @@
+# Build output
+bridge/build/
+*.moc
+*.o
+*.so
+
+# The prebuilt bridge library is intentionally bundled for end users
+!package/contents/ui/bridge/libsmarttasksbridge.so
+
+# Editor and OS noise
+*.swp
+*~
+.DS_Store

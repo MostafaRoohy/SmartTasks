@@ -1,0 +1,27 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Smart Tasks contributors"
+            }
+        ],
+        "Category": "Windows and Tasks",
+        "Description": "Task Manager with Fill, Icons, Minimum and Adaptive button-width modes",
+        "EnabledByDefault": true,
+        "Icon": "preferences-system-windows",
+        "Id": "org.kde.plasma.smarttasks",
+        "License": "GPL-2.0+",
+        "Version": "0.1.0",
+        "Name": "Smart Tasks",
+        "Name[ar]": "مهام ذكية",
+        "Name[de]": "Intelligente Aufgaben",
+        "Name[es]": "Tareas inteligentes",
+        "Name[fr]": "Tâches intelligentes",
+        "Name[pt_BR]": "Tarefas Inteligentes"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": [
+        "org.kde.plasma.multitasking"
+    ]
+}
